@@ -731,7 +731,8 @@ section[id] { scroll-margin-top: 76px; }
   gap: 18px 16px;
 }
 
-.field { display: grid; gap: 7px; }
+/* align-content: end alinea los campos de una misma fila aunque una etiqueta ocupe dos renglones */
+.field { display: grid; gap: 7px; align-content: end; }
 
 .field--full,
 .form__submit,

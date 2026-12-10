@@ -48,7 +48,7 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@300&family=Raleway:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261209h" />
+    <link rel="stylesheet" href="css/styles.css?v=20261210a" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
     </script>
@@ -862,7 +862,7 @@
                 />
               </div>
 
-              <div class="field field--full">
+              <div class="field">
                 <label for="nombre">Nombre completo de quien asiste</label>
                 <input
                   id="nombre"
@@ -871,6 +871,22 @@
                   placeholder="Nombre(s) y ambos apellidos"
                   autocomplete="name"
                   maxlength="150"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="cedula">Cédula profesional</label>
+                <input
+                  id="cedula"
+                  name="cedula"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="Solo números"
+                  autocomplete="off"
+                  pattern="[0-9]{4,10}"
+                  title="Escriba solo los números de su cédula profesional"
+                  maxlength="10"
                   required
                 />
               </div>
@@ -921,8 +937,10 @@
                 </svg>
               </button>
               <p class="form__note">
-                Central Express usará sus datos solo para gestionar su registro
-                al simposio.
+                <strong>Verifique que sus datos sean 100% correctos:</strong>
+                su nombre y cédula se usarán tal cual en su constancia con
+                valor curricular. Central Express usará sus datos solo para
+                gestionar su registro al simposio.
               </p>
             </div>
 
@@ -997,6 +1015,6 @@
       </svg>
     </a>
 
-    <script src="js/main.js?v=20261209h"></script>
+    <script src="js/main.js?v=20261210a"></script>
   </body>
 </html>
