@@ -154,7 +154,8 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .panel--last { padding-bottom: 0; }
-.panel--last .band { padding-bottom: 80px; }
+/* Registro: el mismo espacio arriba y abajo de la tarjeta */
+.panel--last .band { padding-top: 80px; padding-bottom: 80px; }
 
 .brand img { width: 112px; }
 
