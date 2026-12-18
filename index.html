@@ -10,11 +10,11 @@
     />
     <meta name="theme-color" content="#3e74b9" />
 
-    <!-- Vista previa al compartir el link (WhatsApp, Facebook, LinkedIn).
-         og:url y og:image deben ser direcciones completas. Si cambias a un dominio
-         propio, actualiza las dos (por ejemplo https://bajacat.mx/img/og-image.jpg) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://thomas-zepeda.github.io/bajacativ/" />
+    <meta
+      property="og:url"
+      content="https://thomas-zepeda.github.io/bajacativ/"
+    />
     <meta
       property="og:title"
       content="BajaCat — IV Edición · 27 y 28 de Abril, Tijuana"
@@ -48,7 +48,7 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@300&family=Raleway:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261211a" />
+    <link rel="stylesheet" href="css/styles.css?v=20261218a" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
     </script>
@@ -189,12 +189,6 @@
 
       <section id="ponentes" class="speakers">
         <h2 class="section-title" data-reveal>Ponentes</h2>
-        <!--
-          Para agregar a un ponente: guarda su foto en img/ponentes/ (cuadrada, ~500×500, .webp o .jpg)
-          y reemplaza  <span>?</span>  por:  <img src="img/ponentes/nombre.webp" alt="Nombre del ponente">
-          (quita también aria-hidden="true" de ese div). Luego cambia "Próximamente" por su nombre
-          y "Por anunciar" por su especialidad.
-        -->
         <ul class="speaker-grid">
           <li class="speaker" data-reveal style="--d: 0s">
             <div class="speaker__photo" aria-hidden="true"><span>?</span></div>
@@ -229,15 +223,6 @@
         </ul>
       </section>
 
-      <!-- ============ AGENDA ============ -->
-      <!--
-        CÓMO EDITAR LA AGENDA
-        · data-from / data-to en .timeline = primera y última hora visibles (formato 24 h).
-        · Cada bloque es un <div class="slot" data-start="09:00" data-end="10:30">.
-          El horario se escribe solo; tú solo cambias el título. Para mostrar al ponente agrega
-          <p class="slot__speaker">Nombre</p> después del título.
-        · Los bloques actuales son de relleno ("Por anunciar").
-      -->
       <section id="agenda" class="panel">
         <div class="page-head page-head--compact">
           <h2 class="page-title page-title--md" data-reveal>
@@ -309,7 +294,6 @@
         </div>
       </section>
 
-      <!-- ============ ACCESO ============ -->
       <section id="acceso" class="panel">
         <div class="split">
           <div class="split__head" data-reveal="left">
@@ -365,7 +349,6 @@
         </div>
       </section>
 
-      <!-- ============ HOSPEDAJE (SEDE) ============ -->
       <section id="hospedaje" class="panel">
         <div class="split">
           <div class="split__head" data-reveal="left">
@@ -428,7 +411,6 @@
         </div>
       </section>
 
-      <!-- ============ VUELOS ============ -->
       <section id="vuelos" class="panel">
         <div class="split split--reverse split--align-right">
           <div class="split__head" data-reveal="right">
@@ -938,9 +920,9 @@
               </button>
               <p class="form__note">
                 <strong>Verifique que sus datos sean 100% correctos:</strong>
-                su nombre y cédula se usarán tal cual en su constancia con
-                valor curricular. Central Express usará sus datos solo para
-                gestionar su registro al simposio.
+                su nombre y cédula se usarán tal cual en su constancia con valor
+                curricular. Central Express usará sus datos solo para gestionar
+                su registro al simposio.
               </p>
             </div>
 
@@ -1015,6 +997,6 @@
       </svg>
     </a>
 
-    <script src="js/main.js?v=20261211a"></script>
+    <script src="js/main.js?v=20261218a"></script>
   </body>
 </html>

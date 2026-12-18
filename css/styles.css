@@ -1,22 +1,19 @@
-/* =========================================================
-   BajaCat — estilos del sitio
-   Títulos: Figtree Light (mayúsculas) · Textos: Raleway
-   ========================================================= */
-
 :root {
   --blue: #3e74b9;
   --blue-dark: #2f5f9e;
   --brown: #6b4428;
   --brown-light: #8b6242;
   --band: rgba(255, 253, 249, 0.5);
-  --bg-end: #f3efe7; /* color cálido donde termina el degradado */
+  --bg-end: #f3efe7;
   --font-title: "Figtree", system-ui, sans-serif;
   --font-text: "Raleway", system-ui, sans-serif;
   --container: 1240px;
   --gutter: clamp(20px, 5vw, 64px);
-  --band-pad: 52px; /* espacio entre el último renglón y el final de la franja clara */
-  --radius: 14px; /* esquinas redondeadas de todas las tarjetas, campos y bloques */
-  --head-height: clamp(150px, 15vw, 196px); /* espacio azul entre el menú y la banda clara */
+  --band-pad: 52px;
+  --radius: 14px;
+  --head-height: clamp(150px, 15vw, 196px);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 *,
@@ -38,20 +35,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* el color va en <html>; si también se pone en <body>, taparía la capa fija del degradado */
 html { background-color: var(--bg-end); }
 
-/* Fondo fijo: el degradado se queda en su lugar aunque se haga scroll, como una foto
-   detrás del contenido. (Una capa fija funciona también en iPhone, a diferencia de
-   background-attachment: fixed.)
-
-   En celular la barra del navegador aparece y desaparece al hacer scroll, y eso cambia
-   la altura visible. Para que el degradado NUNCA se mueva ni cambie de tamaño:
-   · la capa mide 100lvh (la pantalla más alta posible), un valor que no cambia;
-   · las transiciones de color se miden en svh (la pantalla más baja posible), así todas
-     terminan dentro de la parte que siempre se ve;
-   · debajo solo hay crema sólido, que es lo único que la barra tapa o destapa.
-   Las sombras extienden el azul hacia arriba y el crema hacia abajo para el rebote del scroll. */
 .sky {
   position: fixed;
   left: 0;
@@ -61,7 +46,7 @@ html { background-color: var(--bg-end); }
   height: 100lvh;
   z-index: 0;
   pointer-events: none;
-  /* capa propia: el navegador la mantiene quieta en lugar de pintarla junto con la página */
+
   transform: translateZ(0);
   will-change: transform;
   box-shadow:
@@ -76,15 +61,9 @@ html { background-color: var(--bg-end); }
     var(--bg-end) 86vh);
 }
 
-/* el contenido va por encima del fondo fijo */
 main,
 .site-footer { position: relative; z-index: 1; }
 
-/* Recorta lo que sobresale a los lados (las franjas claras miden más que la pantalla).
-   Sin esto, en celular la página queda más ancha que la pantalla y el navegador arma un
-   "marco" más grande: el degradado fijo, el menú y el botón de subir se quedan atrás al
-   bajar. overflow-x en body no basta en celular. "clip" no crea una caja con scroll;
-   "hidden" queda de respaldo para navegadores viejos. */
 main,
 .site-footer {
   overflow-x: hidden;
@@ -115,7 +94,7 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-/* ---------- Encabezado y menú ---------- */
+/* header */
 
 .site-header {
   position: sticky;
@@ -124,7 +103,6 @@ a { color: inherit; }
   transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-/* al bajar, el menú toma fondo azul para seguir siendo legible */
 .site-header.is-scrolled {
   background-color: rgba(59, 114, 184, 0.94);
   box-shadow: 0 4px 18px rgba(30, 60, 100, 0.18);
@@ -140,13 +118,12 @@ a { color: inherit; }
 
 .site-header.is-scrolled .site-header__inner { padding-top: 10px; padding-bottom: 10px; }
 
-/* ---------- Secciones de la página única ---------- */
+/* secciones */
 
 section[id] { scroll-margin-top: 76px; }
 
 .panel { padding-top: 90px; }
 
-/* los títulos de sección cambian de blanco a café según su posición en pantalla (ver main.js) */
 .panel .page-title,
 .panel .page-subtitle {
   color: var(--title-color, #fff);
@@ -154,7 +131,7 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .panel--last { padding-bottom: 0; }
-/* Registro: el mismo espacio arriba y abajo de la tarjeta */
+
 .panel--last .band { padding-top: 80px; padding-bottom: 80px; }
 
 .brand img { width: 112px; }
@@ -178,7 +155,6 @@ section[id] { scroll-margin-top: 76px; }
   padding: 6px 0;
 }
 
-/* subrayado que crece desde el centro */
 .nav-list a::after {
   content: "";
   position: absolute;
@@ -219,7 +195,7 @@ section[id] { scroll-margin-top: 76px; }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- Títulos ---------- */
+/* títulos */
 
 .page-title {
   margin: 0;
@@ -251,7 +227,7 @@ section[id] { scroll-margin-top: 76px; }
   color: var(--brown);
 }
 
-/* ---------- Bloque dividido: texto + foto circular ---------- */
+/* split */
 
 .split {
   position: relative;
@@ -281,7 +257,6 @@ section[id] { scroll-margin-top: 76px; }
   line-height: 1.15;
 }
 
-/* banda clara translúcida que cruza toda la pantalla */
 .split__body::before {
   content: "";
   position: absolute;
@@ -291,7 +266,7 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .split__body p { margin: 0 0 1.1em; }
-/* el espacio final lo da la franja (--band-pad), no el margen del último elemento */
+
 .split__body > :last-child,
 .hero-text > :last-child { margin-bottom: 0; }
 .split__body strong { font-weight: 700; }
@@ -308,7 +283,6 @@ section[id] { scroll-margin-top: 76px; }
   margin: -70px 0 -24px;
 }
 
-/* desvanece las orillas para que no se note el borde rectangular de la sombra */
 .split__media img {
   -webkit-mask-image:
     linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent),
@@ -320,12 +294,11 @@ section[id] { scroll-margin-top: 76px; }
           mask-composite: intersect;
 }
 
-/* imagen a la izquierda, texto a la derecha (Inicio y Vuelos) */
 .split--reverse .split__head,
 .split--reverse .split__body { grid-column: 2; }
 .split--reverse .split__media { grid-column: 1; }
 
-/* ---------- Inicio ---------- */
+/* inicio */
 
 .split--home { grid-template-rows: auto auto; }
 
@@ -380,7 +353,7 @@ section[id] { scroll-margin-top: 76px; }
 
 .hero-date strong { font-weight: 700; }
 
-/* ---------- Ponentes ---------- */
+/* ponentes */
 
 .speakers {
   max-width: 1340px;
@@ -451,7 +424,7 @@ section[id] { scroll-margin-top: 76px; }
 .speaker:nth-child(8) .speaker__photo { --tone: linear-gradient(150deg, #ece9e1, #e5e2da); }
 .speaker:nth-child(9) .speaker__photo { --tone: linear-gradient(150deg, #dde2ea, #d4dae6); }
 
-/* ---------- Acceso: lista con huellas ---------- */
+/* acceso */
 
 .perks {
   list-style: none;
@@ -479,7 +452,7 @@ section[id] { scroll-margin-top: 76px; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='4.6' cy='10.2' rx='2.3' ry='2.9' transform='rotate(-22 4.6 10.2)'/%3E%3Cellipse cx='9.2' cy='5' rx='2.4' ry='3.1' transform='rotate(-8 9.2 5)'/%3E%3Cellipse cx='14.8' cy='5' rx='2.4' ry='3.1' transform='rotate(8 14.8 5)'/%3E%3Cellipse cx='19.4' cy='10.2' rx='2.3' ry='2.9' transform='rotate(22 19.4 10.2)'/%3E%3Cpath d='M12 11.2c-3 0-6.6 4.3-6.6 7.1 0 1.8 1.3 2.9 3 2.9 1.4 0 2.4-.8 3.6-.8s2.2.8 3.6.8c1.7 0 3-1.1 3-2.9 0-2.8-3.6-7.1-6.6-7.1z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ---------- Sede: mapa ---------- */
+/* sede */
 
 .map {
   width: 100%;
@@ -490,7 +463,7 @@ section[id] { scroll-margin-top: 76px; }
   margin-top: 8px;
 }
 
-/* ---------- Vuelos: mapa de México ---------- */
+/* vuelos */
 
 .split--align-right .split__head,
 .split--align-right .split__body { text-align: right; }
@@ -504,7 +477,6 @@ section[id] { scroll-margin-top: 76px; }
   overflow: visible;
 }
 
-/* territorio: relleno suave + textura de puntos */
 .mx-land {
   fill: rgba(107, 68, 40, 0.06);
   stroke: rgba(107, 68, 40, 0.3);
@@ -557,13 +529,10 @@ section[id] { scroll-margin-top: 76px; }
   opacity: 0.8;
 }
 
-/* en celular el mapa es angosto: etiquetas más grandes para que se lean */
 @media (max-width: 600px) {
   .mx-label rect,
   .mx-label text { transform: scale(1.45); }
 }
-
-/* ---------- Encabezado centrado (Agenda y Registro) ---------- */
 
 .page-head {
   min-height: var(--head-height);
@@ -581,7 +550,7 @@ section[id] { scroll-margin-top: 76px; }
   padding: 24px var(--gutter) 40px;
 }
 
-/* ---------- Agenda ---------- */
+/* agenda */
 
 .agenda {
   max-width: 1220px;
@@ -691,9 +660,8 @@ section[id] { scroll-margin-top: 76px; }
   font-size: 18px;
 }
 
-/* ---------- Registro ---------- */
+/* registro */
 
-/* el formulario es una tarjeta clara, como la del mapa de Sede */
 .form {
   max-width: 640px;
   margin: 0 auto;
@@ -703,7 +671,6 @@ section[id] { scroll-margin-top: 76px; }
   box-shadow: 0 14px 34px rgba(62, 90, 130, 0.14);
 }
 
-/* encabezado: fecha y sede con el mismo estilo que Inicio */
 .form__intro { margin-bottom: 26px; }
 
 .form__event {
@@ -725,14 +692,12 @@ section[id] { scroll-margin-top: 76px; }
 
 .form__lead { margin: 0; font-size: 16px; line-height: 1.45; opacity: 0.85; }
 
-/* campos: dos columnas en pantallas anchas, una en celular */
 .form__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 16px;
 }
 
-/* align-content: end alinea los campos de una misma fila aunque una etiqueta ocupe dos renglones */
 .field { display: grid; gap: 7px; align-content: end; }
 
 .field--full,
@@ -771,7 +736,6 @@ section[id] { scroll-margin-top: 76px; }
 
 .form .hp { position: absolute; left: -9999px; }
 
-/* botón: el mismo café en píldora que el resto de la página */
 .form__submit {
   width: 100%;
   margin-top: 8px;
@@ -795,10 +759,7 @@ section[id] { scroll-margin-top: 76px; }
 .form__status--ok { color: #2f6b3a; font-weight: 700; }
 .form__status--error { color: #b5473a; }
 
-
-/* =========================================================
-   Pantallas medianas y celulares
-   ========================================================= */
+/* responsive */
 
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
@@ -859,20 +820,8 @@ section[id] { scroll-margin-top: 76px; }
   .form input { font-size: 16px; padding: 12px 14px; }
 }
 
-
-/* =========================================================
-   COMPONENTES ADICIONALES
-   ========================================================= */
-
 [hidden] { display: none !important; }
 
-:root {
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
-  --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='4.6' cy='10.2' rx='2.3' ry='2.9' transform='rotate(-22 4.6 10.2)'/%3E%3Cellipse cx='9.2' cy='5' rx='2.4' ry='3.1' transform='rotate(-8 9.2 5)'/%3E%3Cellipse cx='14.8' cy='5' rx='2.4' ry='3.1' transform='rotate(8 14.8 5)'/%3E%3Cellipse cx='19.4' cy='10.2' rx='2.3' ry='2.9' transform='rotate(22 19.4 10.2)'/%3E%3Cpath d='M12 11.2c-3 0-6.6 4.3-6.6 7.1 0 1.8 1.3 2.9 3 2.9 1.4 0 2.4-.8 3.6-.8s2.2.8 3.6.8c1.7 0 3-1.1 3-2.9 0-2.8-3.6-7.1-6.6-7.1z'/%3E%3C/svg%3E");
-}
-
-/* ---------- Barra de progreso de lectura ---------- */
 
 .scroll-progress {
   position: absolute;
@@ -892,7 +841,7 @@ section[id] { scroll-margin-top: 76px; }
 .brand img { transition: transform 0.4s var(--ease-out); }
 .brand:hover img { transform: scale(1.05) rotate(-2deg); }
 
-/* ---------- Botones ---------- */
+/* botones */
 
 .btn {
   position: relative;
@@ -936,7 +885,6 @@ section[id] { scroll-margin-top: 76px; }
 
 .btn--primary:hover { box-shadow: 0 14px 28px rgba(95, 61, 38, 0.32); }
 
-/* destello que cruza el botón */
 .btn--primary::after {
   content: "";
   position: absolute;
@@ -961,7 +909,7 @@ section[id] { scroll-margin-top: 76px; }
 
 .btn--sm { padding: 10px 18px; font-size: 14px; }
 
-/* ---------- Inicio: cuenta regresiva y botones ---------- */
+/* countdown */
 
 .countdown {
   display: grid;
@@ -1019,7 +967,7 @@ section[id] { scroll-margin-top: 76px; }
   margin-top: 26px;
 }
 
-/* ---------- Cifras ---------- */
+/* cifras */
 
 .facts {
   max-width: 1100px;
@@ -1052,13 +1000,10 @@ section[id] { scroll-margin-top: 76px; }
   top: 15%;
   bottom: 15%;
   width: 1px;
-  background: currentColor; /* sigue el color de la cifra (blanco sobre azul, café abajo) */
+  background: currentColor;
   opacity: 0.22;
 }
 
-/* Cifras y Ponentes: igual que los títulos de sección, pasan de blanco (sobre el azul de
-   arriba) a café (sobre el crema de abajo) según su altura en la pantalla. El color lo pone
-   main.js en --title-color. */
 .fact,
 .speakers .section-title,
 .speaker__name,
@@ -1096,8 +1041,6 @@ section[id] { scroll-margin-top: 76px; }
   line-height: 1.4;
   text-transform: uppercase;
 }
-
-/* ---------- Agenda ---------- */
 
 .page-head--compact { min-height: 90px; }
 .page-title--md { font-size: clamp(36px, 3.6vw, 48px); }
@@ -1138,8 +1081,6 @@ section[id] { scroll-margin-top: 76px; }
 .day.has-overflow .timeline__hint { display: block; }
 .day.was-scrolled .timeline__hint { opacity: 0; }
 
-/* ---------- Sede: tarjeta del mapa ---------- */
-
 .map-card {
   max-width: 540px;
   margin-top: 8px;
@@ -1178,9 +1119,7 @@ section[id] { scroll-margin-top: 76px; }
 
 .address svg circle { fill: currentColor; stroke: none; }
 
-/* ---------- Vuelos: animación del mapa ----------
-   Al entrar en pantalla: aparece el mapa, se dibujan las rutas una por una,
-   aparecen las ciudades y luego los avioncitos vuelan hacia Tijuana. */
+/* vuelos: animación */
 
 html.js .mx-land,
 html.js .mx-land-dots { opacity: 0; transition: opacity 1s var(--ease-out); }
@@ -1214,8 +1153,6 @@ html.js .mx-city { opacity: 0; }
   from { transform: scale(1); opacity: 0.7; }
   to { transform: scale(3.4); opacity: 0; }
 }
-
-/* ---------- Registro ---------- */
 
 .form__note {
   margin: -4px 0 0;
@@ -1275,7 +1212,7 @@ html.js .mx-city { opacity: 0; }
 
 @keyframes draw-px { to { stroke-dashoffset: 0; } }
 
-/* ---------- Pie de página ---------- */
+/* footer */
 
 .site-footer {
   padding: clamp(52px, 6vw, 76px) var(--gutter) 26px;
@@ -1338,9 +1275,6 @@ html.js .mx-city { opacity: 0; }
   opacity: 0.85;
 }
 
-
-/* ---------- Botón volver arriba ---------- */
-
 .to-top {
   position: fixed;
   right: 22px;
@@ -1373,10 +1307,7 @@ html.js .mx-city { opacity: 0; }
   stroke-linejoin: round;
 }
 
-/* =========================================================
-   ANIMACIONES AL HACER SCROLL
-   Solo se activan si hay JavaScript (clase .js en <html>).
-   ========================================================= */
+/* animaciones */
 
 html.js [data-reveal] {
   opacity: 0;
@@ -1395,7 +1326,6 @@ html.js [data-reveal="none"] { opacity: 1; transform: none; }
 
 html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 
-/* las fotos circulares flotan suavemente */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -1405,8 +1335,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 #acceso .split__media img { animation-duration: 8s; animation-delay: -2s; }
 #hospedaje .split__media img { animation-duration: 9s; animation-delay: -4s; }
 #vuelos .split__media img { animation-duration: 7.5s; animation-delay: -1s; }
-
-/* ---------- Ajustes para pantallas medianas y celulares ---------- */
 
 @media (max-width: 900px) {
   .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
@@ -1425,11 +1353,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .footer__bottom { flex-direction: column; text-align: center; }
 }
 
-/* ---------- Inicio en celular ----------
-   Logos arriba, gato centrado y la franja clara pasa por detrás de la parte baja del
-   círculo; la franja solo lleva el título y la fecha. La cuenta regresiva y los
-   botones quedan abajo, fuera de la franja. */
-
 @media (max-width: 900px) {
   .split--home .split__head { padding: 26px 0 14px; }
   .split--home .split__head img { width: min(86%, 420px); margin: 0 auto; }
@@ -1447,7 +1370,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
     padding: 24px 0 26px;
   }
 
-  /* la franja empieza a media altura del círculo y cruza todo el ancho */
   .hero-text::before {
     content: "";
     position: absolute;
@@ -1466,17 +1388,12 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 
   .split--home .countdown { margin-top: 30px; }
 
-  /* Acceso, Sede y Vuelos: la franja clara también sube a media altura del círculo,
-     igual que en Inicio */
   .split__body::before { top: calc(-1 * min(35vw, 160px)); }
 
-  /* mismo espacio entre el último renglón y el final de la franja en todas las secciones */
   .split__body { padding-bottom: var(--band-pad); }
   .hero-text { padding-bottom: var(--band-pad); }
-  .split--home .split__body { padding-bottom: 36px; } /* aquí la franja termina en .hero-text */
+  .split--home .split__body { padding-bottom: 36px; }
 }
-
-/* ---------- Respeta "reducir movimiento" del sistema ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1494,17 +1411,9 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .mx-planes { display: none; }
 }
 
-
-/* =========================================================
-   ESCRITORIO: el círculo sobresale de la franja clara
-   (arriba hacia el azul y abajo), como en los diseños de referencia.
-   Solo aplica en pantallas de más de 900 px; celular no cambia.
-   ========================================================= */
-
 @media (min-width: 901px) {
   .split { --circle: min(50vw, 700px); }
 
-  /* la franja mide solo lo que mide su contenido (ya no se estira al alto del círculo) */
   .split__body {
     align-self: start;
     padding: 34px 0 var(--band-pad);
@@ -1513,7 +1422,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 
   .perks li { margin-bottom: 0.8em; }
 
-  /* círculo más grande que su columna, alineado abajo y saliendo 90 px por debajo de la franja */
   .split__media,
   .split--reverse .split__media,
   .split--home .split__media {
@@ -1525,10 +1433,8 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
     margin: 0 0 -90px;
   }
 
-  /* espacio extra entre secciones para que un círculo no choque con el siguiente */
   .panel { padding-top: 150px; }
   .split--home { margin-bottom: 70px; }
 
-  /* en Inicio la franja también cruza todo el ancho por debajo del círculo */
   .split--home .split__body::before { left: -100vw; }
 }

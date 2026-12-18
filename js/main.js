@@ -3,7 +3,6 @@ const SHEETS_URL =
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- Menú ---------- */
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("site-nav");
@@ -19,13 +18,10 @@ toggle.addEventListener("click", () =>
   setMenu(toggle.getAttribute("aria-expanded") !== "true"),
 );
 
-// en celular, cerrar el menú al elegir una sección
 nav
   .querySelectorAll("a")
   .forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
-// Títulos de sección: el fondo es fijo (azul arriba, claro abajo), así que cada título
-// pasa de blanco a café según qué tan abajo está en la pantalla.
 const adaptiveTitles = [
   ...document.querySelectorAll(
     ".panel .page-title, .panel .page-subtitle, .fact, .speakers .section-title, .speaker__name, .speaker__role",
@@ -34,8 +30,6 @@ const adaptiveTitles = [
 const WHITE = [255, 255, 255];
 const BROWN = [107, 68, 40];
 
-// El degradado se mide en svh (altura de pantalla más baja, que no cambia con la barra
-// del navegador); los títulos usan la misma medida para coincidir con él.
 const svhProbe = document.createElement("div");
 svhProbe.style.cssText = "position:fixed;top:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
 document.body.appendChild(svhProbe);
@@ -47,16 +41,14 @@ const paintTitles = () => {
   adaptiveTitles.forEach((el) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
-    const center = (r.top + r.bottom) / 2 / svh; // posición respecto al degradado
-    const t = Math.min(Math.max((center - 0.4) / 0.15, 0), 1); // blanco hasta 40 %, café desde 55 %
+    const center = (r.top + r.bottom) / 2 / svh;
+    const t = Math.min(Math.max((center - 0.4) / 0.15, 0), 1);
     const rgb = WHITE.map((w, i) => Math.round(w + (BROWN[i] - w) * t));
     el.style.setProperty("--title-color", `rgb(${rgb.join(",")})`);
-    // sombra suave mientras el título es blanco, para que se lea sobre el azul claro
     el.style.setProperty("--title-shadow", `rgba(25, 55, 95, ${(0.45 * (1 - t)).toFixed(2)})`);
   });
 };
 
-// al bajar: fondo azul en el menú, barra de progreso y botón "volver arriba"
 let ticking = false;
 const onScroll = () => {
   const y = window.scrollY;
@@ -79,7 +71,6 @@ window.addEventListener("resize", paintTitles);window.addEventListener(
   { passive: true },
 );
 
-// marcar en el menú la sección que se está viendo
 const links = new Map(
   [...nav.querySelectorAll('a[href^="#"]')].map((a) => [
     a.getAttribute("href").slice(1),
@@ -95,14 +86,11 @@ const spy = new IntersectionObserver(
       links.get(entry.target.id)?.setAttribute("aria-current", "true");
     });
   },
-  { rootMargin: "-45% 0px -50% 0px" }, // la sección que cruza el centro de la pantalla
+  { rootMargin: "-45% 0px -50% 0px" },
 );
 
 document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
 
-/* ---------- Animaciones al hacer scroll ----------
-   Cualquier elemento con data-reveal aparece suavemente cuando entra en pantalla.
-   El retraso de cada uno se controla con style="--d: 0.2s". */
 const revealed = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -117,7 +105,6 @@ const revealed = new IntersectionObserver(
 
 document.querySelectorAll("[data-reveal]").forEach((el) => revealed.observe(el));
 
-// números que cuentan desde cero (franja de cifras)
 function countUp(el) {
   if (el.dataset.counted) return;
   el.dataset.counted = "1";
@@ -134,7 +121,6 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-/* ---------- Cuenta regresiva ---------- */
 const countdown = document.querySelector("[data-countdown]");
 
 if (countdown) {
@@ -153,7 +139,7 @@ if (countdown) {
     el.textContent = text;
     if (!reduceMotion) {
       el.classList.remove("is-ticking");
-      void el.offsetWidth; // reinicia la animación
+      void el.offsetWidth;
       el.classList.add("is-ticking");
     }
   };
@@ -177,10 +163,6 @@ if (countdown) {
   update();
 }
 
-/* ---------- Agenda: línea de tiempo ----------
-   Cada .timeline tiene data-from y data-to (horas, formato 24 h "08:30").
-   Cada .slot tiene data-start y data-end. Este código calcula posiciones,
-   dibuja las líneas de cada hora y escribe el horario en cada bloque. */
 const toHours = (t) => {
   const [h, m = 0] = t.split(":").map(Number);
   return h + m / 60;
@@ -221,7 +203,6 @@ document.querySelectorAll(".timeline").forEach((timeline) => {
     slot.prepend(time);
   });
 
-  // muestra "Desliza para ver el día completo" solo si el horario no cabe
   const checkOverflow = () =>
     day.classList.toggle("has-overflow", timeline.scrollWidth > timeline.clientWidth + 4);
   checkOverflow();
@@ -234,7 +215,6 @@ document.querySelectorAll(".timeline").forEach((timeline) => {
   );
 });
 
-/* ---------- Registro → Google Sheets ---------- */
 const form = document.getElementById("registro-form");
 
 if (form) {
@@ -290,7 +270,6 @@ if (form) {
     }
   });
 
-  // "Registrar a otra persona"
   form.querySelector('[data-action="otro"]').addEventListener("click", () => {
     success.hidden = true;
     fields.hidden = false;
